@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BrainStack</title>
+    <style>
+      /* ---------------- Reset & Base ---------------- */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        background-color: #030637;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        background: #030637;
+        color: #ffffff;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* ---------------- Layout ---------------- */
+      header {
+        background: #3c0753;
+        color: #fff;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .p-title {
+        color: #fff;
+      }
+      .p-title {
+        font-weight: 600;
+      }
+
+      .card h4 {
+        color: #fff;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 20px;
+      }
+      .search {
+        flex: 1;
+      }
+      .search input {
+        width: 100%;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+      }
+      .nav-actions {
+        display: flex;
+        gap: 10px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: #0f172a;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+      }
+      .btn.ghost {
+        background: transparent;
+        color: #ffffff;
+        border: 1px solid #ffffff;
+      }
+
+      .layout {
+        display: flex;
+        gap: 20px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: 20px auto;
+      }
+      .left-panel {
+        width: 230px;
+      }
+      .main {
+        flex: 1;
+      }
+      .right-panel {
+        width: 300px;
+      }
+
+      /* ---------------- Sidebar ---------------- */
+      .card {
+        background: #720455;
+        border-radius: 12px;
+        padding: 14px;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      }
+      .categories {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .cat {
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #720455;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+      .cat:hover {
+        background: #720455;
+      }
+
+      /* ---------------- Product Grid ---------------- */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .product {
+        background: #720455;
+        border-radius: 12px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        box-shadow: 0 4px 14px rgba(2, 6, 23, 0.06);
+      }
+      .product img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .p-title {
+        font-weight: 600;
+      }
+      .p-price {
+        color: #059669;
+        font-weight: 700;
+      }
+      .p-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .meta-right {
+        display: flex;
+        gap: 8px;
+      }
+
+      /* ---------------- Cart ---------------- */
+      .cart-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .cart-item {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .cart-item img {
+        width: 56px;
+        height: 56px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid #e6edf3;
+      }
+      .qty-input {
+        width: 56px;
+        padding: 6px;
+        border-radius: 6px;
+        border: 1px solid #d1d5db;
+      }
+      .total {
+        font-weight: 800;
+        font-size: 18px;
+        margin-top: 12px;
+      }
+
+      /* ---------------- Product Modal ---------------- */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.5);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .modal {
+        width: 720px;
+        background: #720455;
+        padding: 18px;
+        border-radius: 12px;
+      }
+      .modal-grid {
+        display: flex;
+        gap: 16px;
+      }
+      .modal-grid img {
+        width: 320px;
+        height: 240px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .modal-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      /* ---------------- Forms & Checkout ---------------- */
+      .form-row {
+        display: flex;
+        gap: 10px;
+      }
+      .form-row .col {
+        flex: 1;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+      }
+
+      /* ---------------- Responsive ---------------- */
+      @media (max-width: 1000px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .layout {
+          padding: 12px;
+        }
+      }
+      @media (max-width: 720px) {
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .layout {
+          flex-direction: column;
+        }
+        .left-panel,
+        .right-panel {
+          width: 100%;
+        }
+        .grid {
+          grid-template-columns: repeat(1, 1fr);
+        }
+        .modal {
+          width: 100%;
+        }
+      }
+
+      /* small helpers */
+      .muted {
+        color: #cccccc;
+        font-size: 13px;
+      }
+      .center {
+        text-align: center;
+      }
+      /*   -------*/
+      .modal {
+        display: none; /* مخفي افتراضياً */
+        position: fixed;
+        z-index: 100;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+
+      .modal-content {
+        background-color: #720455;
+        margin: 5% auto;
+        padding: 20px;
+        border-radius: 8px;
+        width: 400px;
+        max-width: 90%;
+        box-shadow: 0px 0px 10px #000;
+        position: relative;
+      }
+
+      .modal-content input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+      }
+
+      .modal-content button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        background-color: #28a745;
+        border: none;
+        color: #fff;
+        font-size: 16px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .modal-content button:hover {
+        background-color: #218838;
+      }
+
+      .close {
+        color: #aaa;
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .close:hover {
+        color: black;
+      }
+      /* Login Modal */
+      #loginModal {
+        display: none; /* hide by default */
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 200;
+      }
+
+      #loginModal .modal-content {
+        background: #720455;
+        padding: 20px;
+        border-radius: 12px;
+        width: 400px;
+        max-width: 90%;
+        position: relative;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">BrainStack</div>
+      <div class="search">
+        <input type="search" placeholder="Search products, categories..." />
+      </div>
+      <div class="nav-actions">
+        <button class="btn ghost" id="btnLogin">Login</button>
+        <button class="btn" id="btnCart">Cart (0)</button>
+      </div>
+    </header>
+
+    <!-- زر Register -->
+    <!-- <button id="registerBtn">Register</button> -->
+
+    <!-- Modal الفورم -->
+    <div id="registerModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Create Account</h2>
+        <form id="registerForm">
+          <input type="text" placeholder="Full Name" name="name" required />
+          <input type="email" placeholder="Email" name="email" required />
+          <input
+            type="password"
+            placeholder="Password"
+            name="password"
+            required
+          />
+          <input
+            type="password"
+            placeholder="Confirm Password"
+            name="confirmPassword"
+            required
+          />
+          <input
+            type="text"
+            placeholder="Shipping Address"
+            name="shipping"
+            required
+          />
+          <input
+            type="text"
+            placeholder="Billing Address"
+            name="billing"
+            required
+          />
+          <button type="submit">Register</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="layout">
+      <!-- Left Sidebar -->
+      <aside class="left-panel">
+        <div class="card">
+          <h4>Categories</h4>
+          <div class="categories" id="categories">
+            <div class="cat" data-cat="all">All Products</div>
+            <div class="cat" data-cat="stationery">Stationery</div>
+            <div class="cat" data-cat="electronics">Electronics</div>
+            <div class="cat" data-cat="books">Books</div>
+            <div class="cat" data-cat="home">Home</div>
+          </div>
+        </div>
+
+        <div style="height: 16px"></div>
+
+        <div class="card">
+          <h4>Filters</h4>
+          <label class="muted">Price range</label>
+          <div style="display: flex; gap: 8px; margin-top: 8px">
+            <input id="priceMin" placeholder="Min" />
+            <input id="priceMax" placeholder="Max" />
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="main">
+        <div class="card">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <h3>Products</h3>
+            <div class="muted">
+              Showing <strong id="count">6</strong> products
+            </div>
+          </div>
+
+          <div style="height: 12px"></div>
+
+          <div class="grid" id="productGrid">
+            <!-- product cards injected by JS or keep sample static -->
+
+            <!-- Sample product card template (static fallback) -->
+          </div>
+        </div>
+
+        <div style="height: 16px"></div>
+
+        <!-- <div class="card">
+        <h4>Admin / Reports (static)</h4>
+        <p class="muted">This area is a placeholder for SQL reports like sales by product or category.
+        In the real app you'd fetch aggregated data from the backend.</p>
+      </div> -->
+      </main>
+
+      <!-- Right Panel (Cart & Checkout) -->
+      <aside class="right-panel">
+        <div class="card">
+          <h4>Your Cart</h4>
+          <div class="cart-list" id="cartList">
+            <p class="muted">Cart is empty</p>
+          </div>
+          <div class="total" id="cartTotal">Total: $0.00</div>
+          <div style="height: 8px"></div>
+          <button class="btn" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+
+        <div style="height: 12px"></div>
+
+        <div class="card">
+          <h4>Quick Checkout (demo)</h4>
+          <div class="muted">
+            Click to open a simple checkout form and simulate placing an order.
+          </div>
+          <div style="height: 8px"></div>
+          <button class="btn ghost" id="openCheckout">Open Checkout</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal-backdrop" id="productModal">
+      <div class="modal card">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <h3 id="modalTitle">Product title</h3>
+          <button class="btn ghost" id="closeModal">Close</button>
+        </div>
+        <div style="height: 10px"></div>
+        <div class="modal-grid">
+          <img id="modalImg" src="" alt="product image" />
+          <div>
+            <div id="modalDesc" class="muted">Description ...</div>
+            <div style="height: 8px"></div>
+            <div class="p-price" id="modalPrice">$0.00</div>
+            <div style="height: 8px"></div>
+            <div class="modal-actions">
+              <input
+                id="modalQty"
+                type="number"
+                value="1"
+                min="1"
+                style="
+                  width: 80px;
+                  padding: 8px;
+                  border-radius: 8px;
+                  border: 1px solid #d1d5db;
+                "
+              />
+              <button class="btn" id="addToCart">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-backdrop" id="checkoutModal">
+      <div class="modal card">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <h3>Checkout</h3>
+          <button class="btn ghost" id="closeCheckout">Close</button>
+        </div>
+
+        <div style="height: 10px"></div>
+
+        <form id="checkoutForm">
+          <div class="form-row">
+            <div class="col">
+              <label>Name</label>
+              <input required name="name" />
+            </div>
+            <div class="col">
+              <label>Email</label>
+              <input required type="email" name="email" />
+            </div>
+          </div>
+
+          <div style="height: 8px"></div>
+          <label>Shipping Address</label>
+          <textarea required name="address" rows="3"></textarea>
+
+          <div style="height: 8px"></div>
+          <label>Payment method (demo)</label>
+          <select name="payment">
+            <option>Card</option>
+            <option>Cash on Delivery</option>
+          </select>
+
+          <div style="height: 12px"></div>
+          <div style="display: flex; gap: 8px">
+            <button class="btn" type="submit">Place Order</button>
+            <button class="btn ghost" type="button" id="cancelCheckout">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="loginModal">
+      <div class="modal-content">
+        <span class="close" id="closeLogin">&times;</span>
+        <h3>Login / Register (demo)</h3>
+        <form id="loginForm">
+          <label>Email</label>
+          <input type="email" name="email" required />
+          <label>Password</label>
+          <input type="password" name="password" required />
+          <div style="display: flex; gap: 8px; margin-top: 10px">
+            <button class="btn">Login</button>
+            <button id="registerBtn">Register</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // ---------- Sample data (replace with backend data in real project) ----------
+      const products = [
+        {
+          id: 101,
+          name: "Blue Notebook",
+          desc: "80-page ruled notebook",
+          price: 12.5,
+          stock: 24,
+          category: "stationery",
+          img: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=60",
+        },
+        {
+          id: 102,
+          name: "Mechanical Pencil",
+          desc: "0.5mm pencil with eraser",
+          price: 3.75,
+          stock: 120,
+          category: "stationery",
+          img: "./photos/pencil.jpg",
+        },
+        {
+          id: 201,
+          name: "Wireless Headphones",
+          desc: "Over-ear with noise reduction",
+          price: 75.0,
+          stock: 15,
+          category: "electronics",
+          img: "./photos/headphone.jpg",
+        },
+        {
+          id: 202,
+          name: "USB-C Charger",
+          desc: "Fast charging 30W",
+          price: 18.0,
+          stock: 50,
+          category: "electronics",
+          img: "./photos/2738948b-7c7c-4170-b835-d110be1cad52.__CR0,0,970,600_PT0_SX970_V1___ (1).jpg",
+        },
+        {
+          id: 301,
+          name: "Learning JS",
+          desc: "Beginner friendly JavaScript book",
+          price: 28.0,
+          stock: 40,
+          category: "books",
+          img: "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=60",
+        },
+        {
+          id: 302,
+          name: "Ceramic Mug",
+          desc: "350ml white mug",
+          price: 9.5,
+          stock: 90,
+          category: "home",
+          img: "./photos/s-l1200.jpg",
+        },
+      ];
+
+      // ---------- Cart state (in-memory demo) ----------
+      // let cart = [];
+
+      // ---------- Helpers ----------
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => document.querySelectorAll(s);
+
+      function renderProducts(list) {
+        const grid = $("#productGrid");
+        grid.innerHTML = "";
+        list.forEach((p) => {
+          const el = document.createElement("div");
+          el.className = "product";
+          el.innerHTML = `
+                <img src="${p.img}" alt="${p.name}"/>
+                <div class="p-title">${p.name}</div>
+                <div class="muted">${p.desc}</div>
+                <div class="p-meta">
+                  <div class="p-price">$${p.price.toFixed(2)}</div>
+                  <div class="meta-right">
+                    <button class="btn ghost" data-id="${
+                      p.id
+                    }" data-action="view">View</button>
+                    <button class="btn" data-id="${
+                      p.id
+                    }" data-action="add">Add</button>
+                  </div>
+                </div>
+              `;
+          grid.appendChild(el);
+        });
+        $("#count").textContent = list.length;
+      }
+
+      function openModal(id) {
+        const p = products.find((x) => x.id == id);
+        if (!p) return;
+        $("#modalTitle").textContent = p.name;
+        $("#modalDesc").textContent = p.desc;
+        $("#modalPrice").textContent = "$" + p.price.toFixed(2);
+        $("#modalImg").src = p.img;
+        $("#modalQty").value = 1;
+        $("#productModal").style.display = "flex";
+        $("#addToCart").dataset.id = p.id;
+      }
+
+      function closeModal() {
+        $("#productModal").style.display = "none";
+      }
+
+      function renderCart() {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const list = $("#cartList");
+        list.innerHTML = "";
+        if (cart.length === 0) {
+          list.innerHTML = '<p class="muted">Cart is empty</p>';
+          $("#cartTotal").textContent = "Total: $0.00";
+          updateCartBtn();
+          return;
+        }
+        let total = 0;
+        cart.forEach((item) => {
+          const template = document.createElement("div");
+          template.className = "cart-item";
+          template.innerHTML = `
+                <img src="${item.img}" />
+                <div style="flex:1">
+                  <div style="font-weight:600">${item.name}</div>
+                  <div class="muted">$${item.price.toFixed(2)} x ${
+            item.qty
+          }</div>
+                </div>
+                <div style="text-align:right">
+                  <div>$${(item.price * item.qty).toFixed(2)}</div>
+                  <div style="height:6px"></div>
+                  <button class="btn ghost" data-action="remove" data-id="${
+                    item.id
+                  }">Remove</button>
+                </div>
+              `;
+          list.appendChild(template);
+          total += item.price * item.qty;
+        });
+        $("#cartTotal").textContent = `Total: $${total.toFixed(2)}`;
+        updateCartBtn();
+      }
+
+      function updateCartBtn() {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const count = cart.reduce((s, i) => s + i.qty, 0);
+        $("#btnCart").textContent = `Cart (${count})`;
+      }
+
+      function addToCart(id, qty = 1) {
+        const p = products.find((x) => x.id == id);
+        if (!p) return alert("Product not found");
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        const existing = cart.find((i) => i.id == id);
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          cart.push({
+            id: p.id,
+            name: p.name,
+            price: p.price,
+            qty,
+            img: p.img,
+          });
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+      }
+
+      function removeFromCart(id) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart = cart.filter((i) => i.id != id);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+      }
+
+      // ---------- Events ----------
+      document.addEventListener("click", (e) => {
+        const action = e.target.dataset.action;
+        const id = e.target.dataset.id;
+        if (action === "view") {
+          openModal(id);
+        }
+        if (action === "add") {
+          addToCart(Number(id), 1);
+        }
+        if (action === "remove") {
+          removeFromCart(Number(id));
+        }
+      });
+
+      // modal controls
+      $("#closeModal").addEventListener("click", closeModal);
+      $("#addToCart").addEventListener("click", (ev) => {
+        addToCart(Number(ev.target.dataset.id), Number($("#modalQty").value));
+        closeModal();
+      });
+
+      // cart & checkout
+      $("#btnCart").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      $("#checkoutBtn").addEventListener("click", () => {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        if (cart.length === 0) {
+          alert("Your cart is empty");
+          return;
+        }
+        window.location.href = "index2.html"; // → يفتح صفحة checkout
+      });
+
+      $("#openCheckout").addEventListener("click", () => {
+        if (cart.length === 0) {
+          alert("Your cart is empty");
+          return;
+        }
+        $("#checkoutModal").style.display = "flex";
+      });
+      $("#closeCheckout").addEventListener("click", () => {
+        $("#checkoutModal").style.display = "none";
+      });
+
+      // checkout submit (demo)
+      $("#checkoutForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        // simulate order processing & stock update -> in real app post to backend
+        alert(
+          "Order placed (demo). In real app this posts to the server and updates stock)."
+        );
+        cart = [];
+        renderCart();
+        $("#checkoutModal").style.display = "none";
+      });
+
+      // login modal
+      $("#btnLogin").addEventListener("click", () => {
+        $("#loginModal").style.display = "flex";
+      });
+      $("#closeLogin").addEventListener("click", () => {
+        $("#loginModal").style.display = "none";
+      });
+
+      // initial render
+      renderProducts(products);
+      renderCart();
+
+      // categories filter
+      document.getElementById("categories").addEventListener("click", (e) => {
+        const cat = e.target.dataset.cat;
+        if (!cat) return;
+        if (cat === "all") renderProducts(products);
+        else renderProducts(products.filter((p) => p.category === cat));
+      });
+      const modal = document.getElementById("registerModal");
+      const btn = document.getElementById("registerBtn");
+      const span = document.getElementsByClassName("close")[0];
+
+      // فتح الفورم لما تضغط Register
+      btn.onclick = () => {
+        modal.style.display = "block"; // يفتح register
+        loginModal.style.display = "none"; // يقفل login
+      };
+
+      // غلق الفورم لما تضغط X أو بره الفورم
+      span.onclick = () => (modal.style.display = "none");
+      window.onclick = (e) => {
+        if (e.target == modal) modal.style.display = "none";
+      };
+
+      // منع الصفحة من إعادة التحميل عند Submit
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert("Form submitted! (هتربطه بالباكند بعدين)");
+          modal.style.display = "none"; // يغلق الفورم بعد الإرسال
+        });
+      // Login modal controls
+      const loginModal = document.getElementById("loginModal");
+      const loginBtn = document.getElementById("btnLogin");
+      const closeLogin = document.getElementById("closeLogin");
+
+      // فتح modal
+      loginBtn.onclick = () => (loginModal.style.display = "flex");
+
+      // غلق modal
+      closeLogin.onclick = () => (loginModal.style.display = "none");
+      window.addEventListener("click", (e) => {
+        if (e.target == loginModal) loginModal.style.display = "none";
+      });
+
+      // Optional: زر Register جوه Login
+      // document.getElementById("showRegisterFromLogin").onclick = ()=>{
+      //   loginModal.style.display = "none"; // يقفل login
+      //   modal.style.display = "block";      // يفتح register
+      // };
+      let currentCategory = "all"; // افتراضياً كل المنتجات
+
+      // فلترة حسب الفئة
+      document.getElementById("categories").addEventListener("click", (e) => {
+        const cat = e.target.dataset.cat;
+        if (!cat) return;
+        currentCategory = cat;
+        applyFilters();
+      });
+
+      // فلترة حسب السعر
+      const minInput = document.getElementById("priceMin");
+      const maxInput = document.getElementById("priceMax");
+
+      [minInput, maxInput].forEach((input) => {
+        input.addEventListener("input", applyFilters);
+      });
+
+      // دالة تطبق كل الفلاتر مع بعض
+      function applyFilters() {
+        const min = parseFloat(minInput.value) || 0;
+        const max = parseFloat(maxInput.value) || Infinity;
+
+        let filtered = products;
+
+        if (currentCategory !== "all") {
+          filtered = filtered.filter((p) => p.category === currentCategory);
+        }
+
+        filtered = filtered.filter((p) => p.price >= min && p.price <= max);
+
+        renderProducts(filtered);
+      }
+      //------------------------------------------------------------------------------
+      // ---------- Mock Data للطلبات ----------
+      const orders = [
+        {
+          id: 101,
+          date: "2025-11-10",
+          status: "Shipped",
+          total: 150,
+          shipping: "123 Main St, Cairo, Egypt",
+          items: [
+            { name: "Notebook", qty: 2, price: 12.5 },
+            { name: "Mug", qty: 1, price: 9.5 },
+          ],
+        },
+        {
+          id: 102,
+          date: "2025-11-15",
+          status: "Processing",
+          total: 75,
+          shipping: "456 Elm St, Cairo, Egypt",
+          items: [{ name: "Headphones", qty: 1, price: 75 }],
+        },
+      ];
+
+      // ---------- Render Orders ----------
+      function renderOrders() {
+        const container = document.getElementById("ordersList");
+        container.innerHTML = "";
+
+        if (orders.length === 0) {
+          container.innerHTML = '<p class="muted">No orders yet.</p>';
+          return;
+        }
+
+        orders.forEach((order) => {
+          const div = document.createElement("div");
+          div.className = "card";
+          div.style.marginBottom = "8px";
+          div.style.cursor = "pointer";
+          div.dataset.id = order.id;
+          div.innerHTML = `
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><strong>Order #${order.id}</strong></div>
+                <div>${order.date}</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center; margin-top:4px;">
+                <div>Status: ${order.status}</div>
+                <div>Total: $${order.total.toFixed(2)}</div>
+              </div>
+            `;
+          div.addEventListener("click", () => showOrderDetails(order.id));
+          container.appendChild(div);
+        });
+      }
+
+      // ---------- Show Order Details ----------
+      function showOrderDetails(id) {
+        const order = orders.find((o) => o.id === id);
+        if (!order) return;
+
+        const container = document.getElementById("orderItemsList");
+        container.innerHTML = "";
+        order.items.forEach((item) => {
+          const div = document.createElement("div");
+          div.style.display = "flex";
+          div.style.justifyContent = "space-between";
+          div.style.marginBottom = "4px";
+          div.innerHTML = `${item.name} x ${item.qty} - $${(
+            item.price * item.qty
+          ).toFixed(2)}`;
+          container.appendChild(div);
+        });
+
+        document.getElementById("orderTotal").textContent =
+          "Order Total: $" + order.total.toFixed(2);
+        document.getElementById("orderShipping").textContent =
+          "Shipping: " + order.shipping;
+
+        document.getElementById("orderDetailsModal").style.display = "flex";
+      }
+
+      document
+        .getElementById("closeOrderDetails")
+        .addEventListener("click", () => {
+          document.getElementById("orderDetailsModal").style.display = "none";
+        });
+
+      // ---------- بعد تسجيل الدخول ----------
+      function showOrdersPanel() {
+        document.getElementById("ordersPanel").style.display = "block";
+        renderOrders();
+      }
+
+      // مثال: بعد تسجيل الدخول مباشرة
+      // في الحقيقة هنا هنستدعيه بعد تحقق login
+      // TODO: بعد ربط قاعدة البيانات، استبدل mock data بالبيانات الحقيقية للعميل
+      showOrdersPanel();
+    </script>
+  </body>
+</html>

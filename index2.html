@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Checkout</title>
+    <style>
+      body {
+        background: #030637;
+        color: white;
+        font-family: Arial;
+        padding: 20px;
+      }
+      .card {
+        background: #720455;
+        padding: 20px;
+        border-radius: 12px;
+        max-width: 600px;
+        margin: auto;
+      }
+      input {
+        margin: 9px;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        margin: 8px 0;
+        padding: 10px 1px;
+        border-radius: 6px;
+        border: none;
+      }
+      .btn {
+        width: 100%;
+        padding: 12px;
+        background: #0f172a;
+        color: white;
+        font-size: 16px;
+        border: none;
+        cursor: pointer;
+        border-radius: 8px;
+        margin-top: 10px;
+      }
+      .item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>Checkout</h2>
+
+      <h3>Order Summary</h3>
+      <div id="orderSummary"></div>
+      <h3 id="orderTotal"></h3>
+
+      <h3>Shipping Details</h3>
+      <form id="checkoutForm">
+        <input name="name" placeholder="Full Name" required />
+        <input name="email" placeholder="Email" type="email" required />
+        <textarea
+          name="address"
+          placeholder="Shipping Address"
+          required
+        ></textarea>
+
+        <h3>Payment Method</h3>
+        <select name="payment">
+          <option>Card</option>
+          <option>Cash on Delivery</option>
+        </select>
+
+        <button class="btn" type="submit">Place Order</button>
+      </form>
+    </div>
+
+    <script>
+      // ---- Load cart from localStorage ----
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      const summary = document.getElementById("orderSummary");
+      const totalBox = document.getElementById("orderTotal");
+
+      let total = 0;
+      cart.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `${item.name} x ${item.qty} <strong>$${(
+          item.price * item.qty
+        ).toFixed(2)}</strong>`;
+        summary.appendChild(div);
+
+        total += item.price * item.qty;
+      });
+
+      totalBox.textContent = "Total: $" + total.toFixed(2);
+
+      // ---- Place Order ----
+      document
+        .getElementById("checkoutForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const order = {
+            id: Date.now(),
+            date: new Date().toISOString().split("T")[0],
+            total: total,
+            shipping: this.address.value,
+            status: "Processing",
+            items: cart,
+          };
+
+          // Save order
+          const orders = JSON.parse(localStorage.getItem("orders")) || [];
+          orders.push(order);
+          localStorage.setItem("orders", JSON.stringify(orders));
+
+          // Clear cart
+          localStorage.removeItem("cart");
+
+          alert("Order placed successfully!");
+          window.location.href = "index.html"; // رجّع المستخدم للصفحة الرئيسية
+        });
+    </script>
+  </body>
+</html>
